@@ -1,8 +1,8 @@
 {
   "name": "sms-analyzer",
   "version": "0.1.0",
-  "private": true,
-  "homepage": "https://shireenfatima347.github.io/sms-analyzer",
+  "private": true,"homepage": "https://shireenfatima347.github.io/sms-analyzer",
+
   "dependencies": {
     "@testing-library/dom": "^10.4.0",
     "@testing-library/jest-dom": "^6.6.3",
