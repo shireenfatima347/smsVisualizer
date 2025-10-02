@@ -9,14 +9,27 @@ const SMSChartSection = ({ onAnalyze }) => {
 
   const dummyAnalyze = () => {
     if (!phone) return;
+
+    // Generate pseudo-dynamic data based on the phone number
+    // This is just for demonstration; replace with real API if needed
+    const digits = phone.replace(/\D/g, '').split(''); // get numeric digits
+    const data = [0, 0, 0, 0]; // Spam, OTP, Promotion, Personal
+
+    digits.forEach((d, i) => {
+      data[i % 4] += parseInt(d, 10);
+    });
+
     setChartData({
       labels: ['Spam', 'OTP', 'Promotion', 'Personal'],
-      datasets: [{
-        label: 'SMS Types',
-        data: [6, 4, 5, 10],
-        backgroundColor: ['#ff6384', '#36a2eb', '#ffce56', '#8bc34a'],
-      }]
+      datasets: [
+        {
+          label: 'SMS Types',
+          data,
+          backgroundColor: ['#ff6384', '#36a2eb', '#ffce56', '#8bc34a'],
+        },
+      ],
     });
+
     onAnalyze();
   };
 
@@ -29,11 +42,18 @@ const SMSChartSection = ({ onAnalyze }) => {
         onChange={(e) => setPhone(e.target.value)}
         style={{ width: '100%', padding: '8px', marginBottom: '10px' }}
       />
-      <button onClick={dummyAnalyze} className="action-btn">Analyze</button>
-      {chartData && <Pie data={chartData} />}
+      <button onClick={dummyAnalyze} className="action-btn">
+        Analyze
+      </button>
+
+      {chartData && (
+        <div style={{ marginTop: '20px' }}>
+          <h4>Chart for {phone}</h4>
+          <Pie data={chartData} />
+        </div>
+      )}
     </div>
   );
 };
 
 export default SMSChartSection;
-
